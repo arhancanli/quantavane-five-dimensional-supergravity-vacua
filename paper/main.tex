@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\La}{\Lambda}\newcommand{\sm}{\mathfrak}\newcommand{\T}{\Theta}
+\newcommand{\e}{\mathfrak e_6}\newcommand{\g}{\mathfrak g_0}\newcommand{\s}{\mathfrak s}\newcommand{\so}{\mathfrak{so}}\newcommand{\slv}{\mathfrak{sl}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\rk}{\operatorname{rank}}\newcommand{\ad}{\operatorname{ad}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\ind}{\operatorname{ind}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sone}{\s_1}\newcommand{\cen}{\mathfrak c}
+\emergencystretch=1.5em
+\title{Maximal supergravity in five dimensions:\\non-zero vacuum energy only for five gauge algebras}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider all gaugings of maximal supergravity in five space-time dimensions that are described by an embedding tensor and have an action. We prove: if the scalar potential $V$ of such a theory has a critical point with $V\ne0$, then the gauge algebra is $\so(6)$, $\so(5,1)$, $\so(4,2)$, $\so(3,3)$ or $\sm{su}(3,1)$. In every other gauging each critical point is a Minkowski vacuum. The proof is computer-assisted. The general part is done by hand: an identity between the Killing form of the gauge algebra and the trace form of the $\mathbf{27}$ of $E_6$ excludes all other semisimple algebras, and for solvable gauge algebras the potential is a sum of squares that decreases along a direction in the scalar manifold. The remaining gauge algebras contain one of nine classes of $\slv(2)$ subalgebras of $E_6$. For these the quadratic constraint is solved by a program in exact rational arithmetic. We do not claim that each of the five algebras has a critical point with $V\neq0$, and the question whether every critical point with $V>0$ is unstable stays open.
+\end{abstract}
+
+\section{The question and the result}
+In five dimensions the ungauged maximal supergravity has the global symmetry $E_{6(6)}$, and its $42$ scalar fields take values in $E_{6(6)}/USp(8)$. A gauging is described by an \emph{embedding tensor} $\T$ in the representation $\mathbf{351}$ of $E_{6(6)}$ (linear constraint) that satisfies a set of quadratic equations (quadratic constraint) \cite{dWST5}. The scalar potential is $V(\phi)=V_0(L(\phi)^{-1}\T)$, where $L(\phi)$ represents the point $\phi$ of $E_{6(6)}/USp(8)$ and $V_0$ is a $USp(8)$-invariant quadratic form. A \emph{critical point} is a point where the derivatives of $V$ in all $42$ directions vanish. It is a vacuum with de Sitter ($V>0$), Minkowski ($V=0$) or anti-de Sitter space-time ($V<0$). The \emph{gauge algebra} $\g\subset\e$ is the image of $\T$, as a map from the $27$ vector fields to the Lie algebra of $E_{6(6)}$. Vector fields that do not act on the other fields do not count.
+
+\begin{theorem}\label{main}Consider maximal supergravity in five dimensions with an embedding tensor in the $\mathbf{351}$ of $E_{6(6)}$ that satisfies the quadratic constraint, with an action and without a gauging of the trombone symmetry. If the potential has a critical point with $V\ne0$, then the gauge algebra is one of
+\[\so(6),\quad\so(5,1),\quad\so(4,2),\quad\so(3,3),\quad\sm{su}(3,1)\cong\so^*(6).\]
+In every other gauging $V=0$ at every critical point.\end{theorem}
+
+The theorem is a necessary condition. These critical points with $V\ne0$ are known to us:
+\begin{center}\small\begin{tabular}{l|p{12.2cm}}
+algebra&critical points with $V\ne0$ in the literature\\\hline
+$\so(6)$&anti-de Sitter: the maximally supersymmetric point \cite{PPvN,GRW86}; four more points whose residual symmetry contains $U(2)$ \cite{GPPZ,DZ,KPW}, and no others of this kind \cite{DIP}; $32$ points in numerical searches \cite{KMR,BFGP}. Maximally supersymmetric anti-de Sitter points of gauged supergravities are classified in \cite{LRL}.\\
+$\so(3,3)$&de Sitter, residual group $SO(3)\times SO(3)$ \cite{GRW86}; unstable \cite{DIP}\\
+$\sm{su}(3,1)$&de Sitter, a one-parameter family of points with residual group $SU(2)$ and the same $V$; unstable \cite{DIP}. The theory also has a Minkowski point \cite{GRW85b}.\\
+$\so(5,1)$, $\so(4,2)$&none
+\end{tabular}\end{center}
+The abstract of \cite{GRW86} mentions several critical points for the $SO(6)$ and $SO(3,3)$ theories; for $SO(3,3)$ we know only the one in the table. We know no anti-de Sitter point for the four non-compact algebras and no de Sitter point for $\so(6)$, $\so(5,1)$, $\so(4,2)$. By \cite{DIP} such a point cannot have the residual symmetry $U(2)$. For the four algebras $\so(p,q)$ a part of the question has a short answer.
+\begin{remark}Let $\g=\so(p,q)$, $p+q=6$, $p\ge3$, and consider only the $22$ scalar fields of $SL(6)/SO(6)\times SL(2)/SO(2)$. They are the fixed points of an element of $E_{6(6)}$ that leaves $\T$ invariant, so the critical points of the restricted potential are critical points of the whole potential. Up to a positive factor the potential is $2\tr Y^2-(\tr Y)^2$, where $Y$ is symmetric with signature $(p,q)$ and constant determinant. The condition is $2Y^2-(\tr Y)Y=c\cdot\mathbf1$. So $Y$ has at most two eigenvalues, and if it has two, $a$ and $b$ with multiplicities $r$ and $6-r$, then $2(a+b)=\tr Y$, that is $(r-2)a+(4-r)b=0$. For $(p,q)=(6,0)$ this gives $Y=a\mathbf1$, or $r=5$ and $b=3a$, both with $V<0$. For $(3,3)$ it gives $a=-b$ and $V>0$. For $(5,1)$ and $(4,2)$ it reads $3a=b$ and $2a=0$ with $a>0>b$, which is impossible. So a critical point with $V\ne0$ for $\so(5,1)$ or $\so(4,2)$ has to involve the other $20$ scalar fields. We expect that this is contained in \cite{GRW86}.\end{remark}
+
+\subsection{What was known}
+\emph{The five theories.} G\"unaydin, Romans and Warner constructed the theories with gauge group $SO(p,6-p)$ \cite{GRW85,GRW86} and with $SU(3,1)$ \cite{GRW85b}, Pernici, Pilch and van Nieuwenhuizen the one with $SO(6)$ \cite{PPvN}. We could read only the abstracts of the papers of G\"unaydin, Romans and Warner. Andrianopoli, Cordaro, Fr\'e and Gualtieri write that necessary conditions from group theory ``are satisfied only by the semisimple groups $SO(p,q)$ with $p+q=6$ and their non-semisimple contractions $CSO(p,q,r)$'' \cite[Section~2]{ACFG2}. They give no derivation there, and $SU(3,1)$ is missing in this list. The theories with gauge group $CSO(p,q,r)$ are constructed in \cite{ACFG1}. De Wit, Samtleben and Trigiante give the complete list of gauge groups inside $SL(2)\times SL(6)$, which are the groups $CSO(p,q,r)$, and further gaugings of another type \cite[Section~6]{dWST5}. So Proposition~\ref{ss} below, on semisimple gauge algebras, will not surprise experts. We include a proof because we have not found one.
+
+\emph{The argument for $V=0$.} Dall'Agata and Inverso observed for $D=4$ that all vacua are Minkowski if a non-compact generator rescales the embedding tensor \cite[eqs.~(4.15), (4.16)]{DI}, see also \cite{CDIZ}. Lemma~\ref{key} is this argument for all generators.
+
+\emph{Invariant tensors.} Dall'Agata, Inverso and Partipilo solve the constraints and the field equations for all gaugings at once under the assumption that the vacuum has a given residual symmetry \cite{DIP}. For the residual symmetry $U(2)$ they go through the embeddings of $SU(2)$ and work with the $SU(2)$-invariant part of the $\mathbf{351}$, with $21$, $51$, $39$, $64$, $\dots$ components. They find $5$ anti-de Sitter vacua, all for $SO(6)$, $5$ Minkowski vacua, and $2$ de Sitter vacua, for $SO(3,3)$ and $SU(3,1)$. This agrees with Theorem~\ref{main}. We use the same spaces of invariants. The difference is that our $\slv(2)$ is a part of the gauge algebra and not of the residual symmetry, that no further symmetry is assumed, and that the result is a statement about all gaugings.
+
+\emph{Other dimensions.} For $6\le D\le9$ no critical point has $V>0$ \cite{Can}. In $D=4$ the statement analogous to Theorem~\ref{main} is false: the theory with the non-semisimple gauge group $ISO(7)$ and a dyonic embedding tensor has anti-de Sitter points \cite{GJV}. So a proof has to use special properties of $D=5$. Here these are Lemma~\ref{lin} and the absence of a quartic Casimir operator of $E_6$.
+
+\emph{Gaugings of the trombone symmetry.} The hypothesis that there is an action cannot be dropped. Bhattacharya, Katyal and Varela found a maximal theory in $D=5$ whose gauge group contains $ISO(5)$ and scalings of the metric, with a supersymmetric anti-de Sitter vacuum \cite{BKV}. Varela describes all such theories and classifies the gauge groups inside $\R^+\times SL(2)\times SL(6)$ \cite{Var}. They have field equations but no Lagrangian.
+
+We have not found Theorem~\ref{main} in the literature. Our search (INSPIRE, arXiv, DataCite, until 24 December 2026) was by keywords, titles, abstracts and lists of citations, among them the papers that cite \cite{dWST5,DI,DIP,Var}. We may have missed it.
+
+\subsection{What the theorem does not say}
+(1) It is not a list of all critical points of the five potentials. Such a list is not known to us. (2) It does not say that every critical point with $V>0$ has a tachyon. Those known to us have. After Theorem~\ref{main} this question for $D=5$ is a question about five explicit families of functions of $42$ variables. (3) The theories are classical and have two derivatives. Nothing follows for string theory in general, for fewer supersymmetries or for running scalar fields. (4) The proof depends on computer programs with exact arithmetic (Section~\ref{prog}). A proof by hand of Proposition~\ref{classes} is not given.
+
+\section{Set-up and three lemmas}
+Let $\mathbf{27}$ be the space of the vector fields. $E_{6(6)}$ preserves a cubic form $d$ on it. We choose a scalar product that is invariant under $K=USp(8)$. Then $\e$ is closed under transposition, and $\langle A,B\rangle=\tr A^tB$ on matrices. For $x\in\mathbf{27}$ let $X_x=\T(x)\in\e$, and let $x\circ y=X_xy$. We use the following facts from \cite[Section~2]{dWST5}. The quadratic constraint says that $\T$ is invariant under $\g=\im\T$:
+\begin{equation}\label{equi}\T(x\circ y)=[\T(x),\T(y)].\end{equation}
+There is an antisymmetric form $Z$ on the dual space, a linear function of $\T$, with $x\circ y+y\circ x\in W:=\im Z$, and the quadratic constraint is equivalent to $\T(W)=0$. The form $Z$ makes $W$ a symplectic space. An element $Y\in\e$ acts on $\T$ by $(Y.\T)(x)=[Y,\T(x)]-\T(Yx)$. So if $Y.\T=0$, then $[Y,\T(x)]=\T(Yx)$. The potential is, up to a positive factor,
+\begin{equation}\label{pot}V=\sum_M\bigl(5\tr X_M^2+|X_M|^2\bigr),\end{equation}
+where $M$ runs over an orthonormal basis of the $\mathbf{27}$ \cite{dWST5}. (With $\T=\T_Y$ of the $CSO(p,q,r)$ theories and $Y$ diagonal this gives the known function $2\tr Y^2-(\tr Y)^2$. The program \texttt{potential.py} checks this, and that no other coefficient than $5$ does.)
+
+\begin{lemma}[Dall'Agata and Inverso \cite{DI} for $D=4$]\label{key}If $\T\in\e(\C).\T$, then $V=0$ at every critical point.\end{lemma}
+\begin{proof}The equation $Y.\T=\T$ for $Y$ is linear with real coefficients, so there is a real solution. The hypothesis is the same for all elements of the orbit, so we may put the critical point at the origin. The derivative of $V_0(e^{tY}\T)$ at $t=0$ vanishes for $Y\in\mathrm{Lie}(K)$ by invariance and for symmetric $Y$ at a critical point, so for all $Y\in\e$. For $Y.\T=\T$ it is $2V_0(\T)$.\end{proof}
+
+\begin{lemma}\label{lin}Let $P$ be the orthogonal projection of the $27\times27$ matrices on $\e$, and let $R_v$ be the matrix $x\mapsto x\circ v$. For every $\T$ in the $\mathbf{351}$ and every $v\in\mathbf{27}$ one has $X_v=-\frac32P(R_v)$.\end{lemma}
+\begin{proof}$\T\mapsto(v\mapsto P(R_v))$ is an equivariant map from the $\mathbf{351}$ to $\mathbf{27}^*\otimes\e$, where the $\mathbf{351}$ occurs once. So it is a multiple of the inclusion. The factor is found from one example. The program \texttt{foundations.py} checks the identity for all $351$ basis tensors.\end{proof}
+
+\begin{lemma}\label{trace}Let $Y\in\e$ with $Y.\T=0$ and $T\in\g$. Then $\tr_{\g}(\ad Y\,\ad T)=\frac23\tr_{27}(YT)$. In particular the Killing form of $\g$ is $\frac23$ of the trace form of the $\mathbf{27}$. (The trace on the left side is over $\g$, which $\ad Y$ preserves.)\end{lemma}
+\begin{proof}Let $T=\T(v)$. The matrix $YR_v$ is $x\mapsto Y\T(x)v$. It is the composition of $\T:\mathbf{27}\to\g$ and $A:\g\to\mathbf{27}$, $A(S)=YSv$. So $\tr(YR_v)=\tr_{\g}(\T A)$, and $\T(YSv)=[Y,\T(Sv)]=[Y,[S,T]]$, since $Y$ and $S\in\g$ leave $\T$ invariant. Therefore $\tr(YR_v)=-\tr_{\g}(\ad Y\ad T)$. On the other side $\tr(YT)=\tr(YX_v)=-\frac32\tr(YP(R_v))=-\frac32\tr(YR_v)$, because $\e$ is closed under transposition and $P$ is orthogonal.\end{proof}
+
+\paragraph{Index.} For a simple complex Lie algebra $\s$ let $\ind M=\frac12\tr_Mh^2$ be the index of a module $M$, where $h$ is the coroot of a long root. The trace forms of two modules are in the ratio of their indices, and $M$ has the same index for $\s$ and for the $\slv(2)$ of a long root. For $\slv(2)$ the module of dimension $n$ has $\ind=n(n^2-1)/6$.
+
+\begin{lemma}\label{index}Let $\s$ be a simple ideal of a Levi subalgebra of $\g(\C)$. As an $\s$-module $\mathbf{27}=\g\oplus W\oplus(\text{trivial})$. If $\ind\mathbf{27}=6j$, then $\ind\g=4j$ and $\ind W=2j$. $W$ is a symplectic module.\end{lemma}
+\begin{proof}If $y\in\ker\T$ then $x\circ y=x\circ y+y\circ x\in W$ for all $x$. So $\g$ acts trivially on $\ker\T/W$, and $\mathbf{27}/\ker\T\cong\g$. Lemma~\ref{trace} with $Y=T\in\s$ gives $\ind\g=\frac23\ind\mathbf{27}$.\end{proof}
+
+\section{Semisimple gauge algebras}
+\begin{proposition}\label{ss}If $\g$ is semisimple and not zero, then $\g(\C)\cong\slv(4)$. Its real forms are $\sm{su}(4)=\so(6)$, $\sm{su}(3,1)=\so^*(6)$, $\sm{su}(2,2)=\so(4,2)$, $\slv(4,\R)=\so(3,3)$ and $\sm{su}^*(4)=\so(5,1)$. Moreover $\mathbf{27}=\mathbf{15}+\mathbf6+\mathbf6$, and over $\C$ the tensor $\T$ is unique up to $E_6$ and a factor.\end{proposition}
+\begin{proof}Let $\s$ be a simple ideal of $\g(\C)$. By Lemma~\ref{index} $\mathbf{27}=\s+W+\text{trivial}$ with $\ind W=\frac12\ind\s$ and $W$ symplectic. We use that $E_6$ has no quartic Casimir operator: $\tr h^4=\frac1{12}(\tr h^2)^2$ on the $\mathbf{27}$. The dimension of $\s$ is at most $27$.
+
+$\slv(2)$: for $h=\diag(1,-1)$ we have $\tr h^2=\frac32\cdot8=12$, so $\tr h^4$ has to be $12$. But $\s$ alone contributes $32$.
+$\slv(3)$: $\ind W=3$. In a symplectic module a complex representation occurs together with its dual, and an orthogonal one an even number of times. So for $\slv(3)$ the index of $W$ is even.
+$\so(5)$: $\ind W=3$ and $\dim W\le17$ leave $W=3\cdot\mathbf4$. With the weights $\pm a,\pm b$ of the vector representation $\tr h^2=9(a^2+b^2)$, and $\tr h^4$ contains $(24+\frac92)a^2b^2$. The rule requires $\frac{162}{12}a^2b^2$.
+$G_2$: $\ind W=4$ requires $W=\mathbf7+\mathbf7$, and $14+14>27$.
+$\slv(4)$: $\ind W=4$ and $\dim W\le12$ leave $W=\mathbf6+\mathbf6$.
+$\so(7)$, $\sm{sp}(6)$, $\slv(5)$: $\dim W\le6,6,3$ is too small for $\ind W=5,4,5$.
+So $\s=\slv(4)$. It fills the $\mathbf{27}$, and $\g(\C)=\s$.
+
+Uniqueness: by Schur's lemma $\T$ is a multiple of the projection on the $\mathbf{15}$, followed by the isomorphism with $\g$. The invariant cubic forms on $\mathbf{15}+\mathbf6\otimes\C^2$ are $\alpha\,t+\beta\,p$, with $t$ cubic in the $\mathbf{15}$ and $p$ linear in the $\mathbf{15}$. For the cubic form $d$ of $E_6$ both coefficients are non-zero: if $\beta=0$, $d$ does not depend on all variables, and if $\alpha=0$, the element with eigenvalue $-2$ on the $\mathbf{15}$ and $1$ on the $\mathbf6\otimes\C^2$ preserves $d$, but its trace is not zero. So the scalings of the two summands bring $d$ to $t+p$, and two embeddings differ by an automorphism of $d$.\end{proof}
+
+\begin{proposition}\label{inv}Let $\T$ be a complex solution of both constraints. If a homogeneous $E_6(\C)$-invariant polynomial $I$ of positive degree does not vanish at $\T$, then $\g\cong\slv(4)$.\end{proposition}
+\begin{proof}The closure of the orbit of $\T$ contains a closed orbit $E_6.\T_0$, and $I(\T_0)=I(\T)\ne0$, so $\T_0\ne0$. $\T_0$ satisfies the constraints. By Matsushima's theorem \cite{Mat} its stabiliser is reductive, with Lie algebra $\sm h$. The gauge algebra of $\T_0$ is an ideal of $\sm h$. Its centre $\sm z$ is an abelian ideal of $\sm h$, so it is central in $\sm h$, and Lemma~\ref{trace} gives $\tr_{27}(zY)=0$ for $z\in\sm z$, $Y\in\sm h$. The trace form is non-degenerate on the Lie algebra of a reductive algebraic subgroup, so $\sm z=0$. By Proposition~\ref{ss} $\T_0$ is the $\slv(4)$ tensor up to $E_6$ and a factor. At this tensor the linearised constraint has a kernel of dimension $61$, and the orbit together with the scalings has dimension $61$ (\texttt{foundations.py}). So near $\T_0$ the solutions of the constraint are exactly the tensors $c\,g.\T_0$. The orbit of $\T$ meets every neighbourhood of $\T_0$, so $\T$ is one of them.\end{proof}
+We use $I_6=d^{MNP}d^{QRS}K_{MQ}K_{NR}K_{PS}$ with $K_{MN}=\tr X_MX_N$. It is not zero for the $\slv(4)$ tensor.
+
+\section{Solvable gauge algebras}
+\begin{proposition}\label{solv}If $\g$ is solvable, then $V=0$ at every critical point.\end{proposition}
+\begin{proof}Let $\sm a=\sm t+\sm u$ be the Lie algebra of the smallest algebraic subgroup of $E_{6(6)}$ whose Lie algebra contains $\g$, with a torus $\sm t$ and the nilpotent radical $\sm u$. It leaves $\T$ invariant. Let $\tau:\g\to\sm a/\sm u=\sm t$. Then $\tau$ kills $[\sm a,\sm a]$, its kernel consists of nilpotent matrices, and $\tr T^2=\tr\tau(T)^2$ for $T\in\g$. Let $F^*=\{\varphi\circ\tau\circ\T:\varphi\in\sm t^*\}$, a real space of linear forms on the $\mathbf{27}$, let $f=\dim F^*=\dim\tau(\g)$, and let $F\subset\mathbf{27}$ be the space that corresponds to it by the scalar product.
+
+\emph{Case $f=0$.} All elements of $\g$ are nilpotent, so $V=\sum|X_M|^2$, on the whole orbit of $\T$. Let the critical point be the origin. Then $\langle S.\T,\T\rangle=0$ for symmetric $S\in\e$. If $Y.\T=0$, then $|Y^t.\T|^2=\langle[Y,Y^t].\T,\T\rangle+|Y.\T|^2=0$, since $[Y,Y^t]$ is symmetric. So the stabiliser $\sm h$ of $\T$ is closed under transposition, hence reductive. By Engel's theorem $\g$ is a nilpotent ideal of $\sm h$, so it is central in $\sm h$. For $T\in\g$ we may take $Y=T^t\in\sm h$ in Lemma~\ref{trace}, and $\frac23|T|^2=\tr_{\g}(\ad T^t\ad T)=0$. So $\T=0$ and $V=0$.
+
+\emph{Case $f\ge1$, step 1: $F^*$ is singular.} Every $\gamma\in F^*$ satisfies $\gamma(x\circ y)=0$ for all $x,y$, since $\T(x\circ y)$ is a commutator. For a linear form $\gamma$ let $L_\gamma$ be the linear space of all $\T$ in the $\mathbf{351}$ with $\gamma(x\circ y)=0$ for all $x,y$. Over $\C$ there are three types of $\gamma\ne0$ up to $E_6$ and a factor, of rank $1$, $2$ and $3$, and rank $1$ (\emph{singular}) means that the derivative of the dual cubic form vanishes at $\gamma$ \cite{Jac}. For rank $3$ the program finds $L_\gamma=0$. For rank $2$ it finds a vector $v$ with $\gamma(v)\ne0$ such that $X_v$ is nilpotent for \emph{all} $\T\in L_\gamma$. Then $\tau(X_v)=0$ and $\gamma(v)=0$, a contradiction. So all elements of $F^*$ are singular.
+
+\emph{Step 2: $f\le3$ and a standard position.} Singular subspaces of dimension $1$, $2$, $3$ form one orbit of $E_6(\C)$ each \cite{LM}. This can be seen as follows. Singular forms are the highest weight vectors. Let $\gamma_1$ be one. Its stabiliser has the Levi part $Spin(10)$, and the space of forms is $\mathbf1+\mathbf{16}+\mathbf{10}$. The singular forms $\gamma$ such that $\gamma_1,\gamma$ span a singular plane are, modulo $\gamma_1$, the pure spinors in the $\mathbf{16}$. This is one orbit. A singular space of dimension $3$ corresponds to a plane of pure spinors, that is to the isotropic $3$-space that the corresponding maximal isotropic subspaces have in common, and $Spin(10)$ is transitive on these. So a singular space of dimension $f\le3$ is conjugate to a space spanned by weight vectors. The scalar product of the weights of two such vectors is $\frac13$, their norm is $\frac43$, so the weights are independent, and the subalgebra that annihilates the space has rank $6-f$. Now $\sm t$ annihilates $F^*$, because $\tau$ kills $[\sm a,\sm a]$, and $\dim\sm t\ge f$. A space $F^*$ with $f\ge4$ contains a singular $3$-space, and this gives $4\le\dim\sm t\le3$. So $f\le3$. The real points of these orbits $G/P$ are one orbit of $E_{6(6)}$ \cite{BT}, and also of $K$, by the Iwasawa decomposition. So we may assume that $F$ is spanned by $f$ basis vectors that are weight vectors of a diagonal Cartan subalgebra.
+
+\emph{Step 3: a sum of squares.} If $x\perp F$ then $\tau\T(x)=0$ and $\tr X_x^2=0$. So on the orbit of $\T$ under the elements of $E_{6(6)}$ that preserve $F$ the potential is
+\[V_F(\T)=5\sum_{k\in F}\tr X_k^2+\sum_M|X_M|^2.\]
+We regard $V_F$ as a quadratic form on the linear space $L_F=\bigcap_{\gamma\in F^*}L_\gamma$, of dimension $189$, $113$, $72$ for $f=1,2,3$. The program shows by an exact $LDL^t$ decomposition that $V_F$ is positive semidefinite on $L_F$. It is not positive definite.
+
+\emph{Step 4: a direction of descent.} Let $H$ be the diagonal element of $\e$ that is the sum of the Cartan elements dual to the $f$ weights of $F^*$. $F$ is an eigenspace of $H$. All weights $w$ of $H$ on $L_F$ are negative (for $f=1$ they are $-4,-1$, in units where $H$ is $4$ on $F$), and all levels of the matrices $X_M$ under $H$ have the same sign or are zero. So in $\tr X_k^2$ only the part of level $0$ contributes, and parts of $\T$ with different weights have no cross terms: $V(e^{tH}\T)=\sum_we^{2wt}V_F(\T_w)$. At a critical point $\sum_ww\,V_F(\T_w)=0$, where all terms have the same sign. So $V_F(\T_w)=0$ for all $w$, and $V=0$. The facts used here are checked in \texttt{solvable.py}.\end{proof}
+
+\section{The nine classes}
+Now let $\g$ be neither solvable nor semisimple. We work over $\C$ and take a simple ideal $\s$ of a Levi subalgebra of $\g$, and the $\slv(2)$ subalgebra $\sone\subset\s$ of a long root. The conjugacy classes of $\slv(2)$ subalgebras of $E_6$ are known \cite{Dyn,CM}. Many of them are the principal $\slv(2)$ of a Levi subalgebra of $E_6$, and carry its name.
+\begin{lemma}\label{nine}$\sone$ belongs to one of the classes $2A_1$, $3A_1$, $A_2$, $A_2+A_1$, $A_2+2A_1$, $2A_2$, $2A_2+A_1$, $A_3+A_1$, $A_4$.\end{lemma}
+\begin{proof}Let $\s=\slv(2)$, so $\sone=\s$. By Lemma~\ref{index} $\mathbf{27}=\mathbf3+R+W+\text{trivial}$ with $\ind W=2j$, $\ind R=4j-4$ and $W$ symplectic: modules of odd dimension occur in $W$ an even number of times. An $\slv(2)$ subalgebra of $E_6$ is determined up to conjugation by its weighted diagram, with labels $0,1,2$ \cite{Dyn}. The program \texttt{sl2\_classes.py} goes through all $3^6$ diagrams. $27$ of them pass the test that the dimensions of the eigenspaces on the $\mathbf{27}$ and on $\e$ are those of a module, $17$ of these have a $\mathbf3$ in the $\mathbf{27}$, and $9$ satisfy the index rule. (The test is necessary and not sufficient: $E_6$ has only $20$ classes of $\slv(2)$ subalgebras \cite{CM}.) These are the diagrams of the nine classes, computed from the principal elements of the Levi subalgebras.
+
+Let $\rk\s>1$. By Lemma~\ref{index} the dimensions of $\s$, of the rest $R$ of $\g$ with $\ind R=4j-\ind\s$, and of $W$ with $\ind W=2j$ add up to at most $27$. The modules that are small enough leave only $\s=\slv(3)$, $\so(5)$, $\slv(4)$ with $j=2$ (same program). Since $\sone$ belongs to a long root, it has the same $j$ as $\s$, and $2A_1$ is the only class with $j=2$.\end{proof}
+\begin{center}\small\begin{tabular}{l|r|l|l|l|r}
+class&$j$&$\mathbf{27}$ as a sum of $n^{\text{multiplicity}}$&centraliser $\cen$&$l$ lies in&$\dim U$\\\hline
+$2A_1$&2&$3^1\,2^8\,1^8$&$\so(7)+\C$&$\mathbf1$&64\\
+$3A_1$&3&$3^3\,2^6\,1^6$&$\slv(2)+\slv(3)$&$(\mathbf1,\mathbf3)$&39\\
+$A_2$&4&$3^6\,1^9$&$\slv(3)+\slv(3)$&$(\mathbf3,\mathbf1)+(\mathbf1,\bar{\mathbf3})$&51\\
+$A_2+A_1$&5&$4^1\,3^4\,2^4\,1^3$&$\slv(3)+\C$&$\mathbf3+\mathbf1$&20\\
+$A_2+2A_1$&6&$4^2\,3^3\,2^4\,1^2$&$\slv(2)+\C$&$\mathbf3$&17\\
+$2A_2$&8&$5^1\,3^7\,1^1$&$G_2$&$\mathbf7$&21\\
+$2A_2+A_1$&9&$5^1\,4^2\,3^3\,2^2\,1^1$&$\slv(2)$&$\mathbf3$&9\\
+$A_3+A_1$&11&$5^2\,4^2\,3^1\,2^2\,1^2$&$\slv(2)+\C$&$\mathbf1$&8\\
+$A_4$&20&$7^1\,5^3\,3^1\,1^2$&$\slv(2)+\C$&$\mathbf1$&4
+\end{tabular}\end{center}
+The tensor $\T$ is invariant under $\sone\subset\g$. So it lies in the space $U$ of $\sone$-invariants of the $\mathbf{351}$, on which the centraliser $\cen$ of $\sone$ in $\e$ acts. Let $l$ be the component of $\T$ in $\sone$: the function $(v,s)\mapsto\tr(\T(v)s)$ on $\mathbf{27}\otimes\sone$. It is an element of the multiplicity space of the $\mathbf3$ in the dual of the $\mathbf{27}$, and it depends linearly on $\T\in U$. Since $\sone\subset\g$ and the trace form is non-degenerate on $\sone$, we have $l\ne0$.
+\begin{proposition}\label{classes}Let $\T$ be a solution of both constraints and $\sone\subset\g(\C)$ as in Lemma~\ref{nine}. Then $\T\in\cen.\T$, or $\g(\C)\cong\slv(4)$.\end{proposition}
+\begin{proof}[Proof of Theorem~\ref{main}] If $\g=0$ then $V=0$. If $\g$ is semisimple, Proposition~\ref{ss} gives the five algebras. If $\g$ is solvable, Proposition~\ref{solv} gives $V=0$. In all other cases Lemma~\ref{nine} and Proposition~\ref{classes} apply. The gauge algebra is not semisimple, so $\T\in\cen.\T$, and $V=0$ at every critical point by Lemma~\ref{key}.\end{proof}
+
+\section{Proof of Proposition~\ref{classes}}\label{proofcl}
+\subsection{Normal forms}
+Up to $\exp\cen$ and an overall factor of $\T$ we may choose $l$ as follows. A singlet: $l=1$. A triplet of $\slv(3)$: a basis vector $e$. The adjoint $\mathbf3$ of $\slv(2)$ and the $\mathbf7$ of $G_2$: a null vector, or a vector that is not null, one of each. $\mathbf3+\mathbf1$: $e$, $1$ or $e+1$. $(\mathbf3,\mathbf1)+(\mathbf1,\bar{\mathbf3})$: $e$, $e'$ or $e+e'$. In the last cases two coefficients are scaled to $1$, which is possible because the weights of the two coordinates and the overall factor are independent.
+
+\emph{Class $A_2$.} Let $V_n$ be the module of $\sone$ of dimension $n$. Under $\sone+\slv(3)+\slv(3)$ we have $\mathbf{27}=V_3\otimes\bigl((\bar{\mathbf3},\mathbf1)+(\mathbf1,\mathbf3)\bigr)+V_1\otimes(\mathbf3,\bar{\mathbf3})$, and $U$ contains the parts $(\bar{\mathbf3},\bar{\mathbf6})$ and $(\mathbf6,\mathbf3)$. If $l=e$ lies in $(\mathbf3,\mathbf1)$, let $b$ be the contraction of the first part with $e$. It is a symmetric form on a triplet of the second $\slv(3)$, which leaves $l$ invariant. So $b$ can be brought to $\diag(1,1,1)$, $\diag(1,1,0)$, $\diag(1,0,0)$ or $0$; the non-zero values are scaled to $1$ with the torus of $\cen$. For $l=e'$ in $(\mathbf1,\bar{\mathbf3})$ we do the same with the second part.
+
+\emph{Class $2A_1$.} Here $\cen=\so(7)+\C$, $\mathbf{27}=V_3\otimes\mathbf1+V_2\otimes\mathbf8+V_1\otimes(\mathbf7+\mathbf1)$ and
+\[U=(\mathbf1+\mathbf{35}+\mathbf7)_{1}+\mathbf{21}_{-2},\qquad\T=(l,F,\xi,m),\quad F\in\La^3\C^7,\ \xi\in\C^7,\ m\in\La^2\C^7.\]
+The index is the charge under $\C$ in a suitable unit. Put $l=1$. The program shows: (a) the constraint contains $\xi=0$; (b) for $\xi=0$ it contains the equations $F_{e[ab}F_{cd]}{}^e=0$ and $F_{abc}F^{abc}=\kappa$ with a number $\kappa\ne0$. So $F$ defines a Lie algebra $\sm q$ of dimension $7$ with an invariant scalar product, and the sum over an orthonormal basis of the Killing form of $\sm q$ is not zero.
+\begin{lemma}\label{quad}Such a Lie algebra $\sm q$ is the orthogonal direct sum of an ideal $\slv(2)$ of dimension $3$ and an ideal of dimension $4$.\end{lemma}
+\begin{proof}Let $\beta$ be the scalar product, $\kappa_{\sm q}$ the Killing form, $B=\beta^{-1}\kappa_{\sm q}$, so $\tr B\ne0$. Let $\sm r$ be the radical and $\sm l$ a Levi subalgebra. If $\sm l=0$, then $\kappa_{\sm q}(\sm q,[\sm q,\sm q])=0$, so the image of $B$ lies in $[\sm q,\sm q]^\perp$, the centre, which $B$ kills. So $B^2=0$ and $\tr B=0$, a contradiction. The dimension leaves $\sm l=\slv(2)$ or $\slv(2)+\slv(2)$. In the second case $\sm r$ is one-dimensional and central, $\beta(\sm l,\sm r)=\beta([\sm l,\sm l],\sm r)=0$, and $\sm q$ is an orthogonal sum of ideals $3+3+1$. Let $\sm l=\slv(2)$. The ideal $\sm r^\perp$ is dual to $\sm q/\sm r$, so it is irreducible under $\sm l$ and of dimension $3$. If $\sm r\cap\sm r^\perp=0$, then $\sm q=\sm r^\perp\oplus\sm r$ and $\sm r^\perp\cong\slv(2)$. Otherwise $\sm r^\perp\subset\sm r$, and $\sm r=\sm r^\perp+\C z$ with $[\sm l,z]=0$. Since $\kappa_{\sm q}([\sm q,\sm q],\sm r)=0$, invariance gives $\kappa_{\sm q}(\sm q,[\sm q,\sm r])=0$, and $\sm r^\perp=[\sm l,\sm r^\perp]\subset[\sm q,\sm r]$. Also $\kappa_{\sm q}(z,\sm l)=\kappa_{\sm q}(z,[\sm l,\sm l])=\kappa_{\sm q}([z,\sm l],\sm l)=0$. On $\sm r^\perp$ the map $\ad z$ commutes with $\sm l$, so it is a number $\lambda$. For $x\in\sm l$ and $y\in\sm r^\perp$ we get $0=\beta([z,x],y)+\beta(x,[z,y])=\lambda\beta(x,y)$, and $\beta$ is a non-degenerate pairing of $\sm l$ and $\sm r^\perp$. So $\lambda=0$, $\ad z=0$ and $\kappa_{\sm q}(z,z)=0$. Therefore $\kappa_{\sm q}(\sm r,\cdot)=0$, the image of $B$ lies in $\sm r^\perp\subset\sm r$, $B^2=0$ and $\tr B=0$, a contradiction.\end{proof}
+So $\C^7=E_3\oplus E_4$, orthogonal, and $F=a\,\mathrm{vol}(E_3)+F'$ with $F'\in\La^3E_4$. Equivalently, the subalgebra $\so(E_3)$ of $\so(7)$, which is the $\slv(2)$ of a short root, annihilates $F$. $SO(7,\C)$ moves $E_3$ to a standard position. This gives $30$ linear equations for $F$. The equation for $a$ and all other equations are left to the program.
+
+\subsection{Two classes with further equations}
+For seven classes the program uses only the quadratic constraint and $l\ne0$. In the classes $3A_1$ and $A_2$ we have $\sone=\s$, and the index rule gives more. For $3A_1$ the only possibility is that $W$ contains all six doublets of $\sone$. Since $\T(W)=0$, $\T$ vanishes on them. This is a set of linear equations on $U$. They leave only the triplet $l$, and an element of $\slv(3)$ rescales it. For $A_2$ the module $W$ contains exactly two triplets of $\sone$. So the restriction of $Z$ to the triplets, which is a skew form on the six-dimensional multiplicity space, has rank $2$, and its $15$ Pfaffians of size $4$ vanish.
+
+\emph{Class $A_2$ with $b=0$.} Let $P$ and $Q$ be the two halves of the multiplicity space, so $\cen=\slv(P)+\slv(Q)$, and let $l=a_1\wedge a_2$ with $a_1,a_2\in P$. Write $\xi$ for the part of the skew form in $P\otimes Q$, and $f_a{}^{bc}=f_a{}^{cb}$ for the part of $\T$ in $P\otimes S^2Q^*$ with $a=a_1,a_2$; the part with $a=a_3$ is $b$. The Pfaffians give $\xi\in\langle a_1,a_2\rangle\otimes Q$ and $\rk\xi\le1$. The group $SL(2)\times SL(Q)$ fixes $l$ and $b=0$, so we can take $\xi=0$ or $\xi=a_1\otimes q_1$.
+If $\xi=0$, the constraint contains the $15$ minors of the $2\times6$ matrix $f$. So $f=u\otimes f_0$, and we can take $u=a_1$ and $f_0$ diagonal with entries $1$ and $0$: four cases.
+If $\xi=a_1\otimes q_1$, the constraint contains $f_a{}^{q_1c}=0$. So $f_1,f_2$ are symmetric forms in two variables, and the subgroup $SL(2)$ of $SL(Q)$ and the torus bring $f_2$ to one of the forms $0$, $\mathrm{diag}(1,0)$, $\mathrm{diag}(1,1)$. If $f_2=0$, we can take $f_1=0$ or $f_1=\mathrm{diag}(1,x)$. If $f_2\ne0$, the unipotent element $a_2\mapsto a_2+ta_1$, which fixes $l$ and $\xi$, removes one diagonal entry of $f_1$. The program checks the three statements about the constraint and then solves the eight cases.
+
+\subsection{The decision tree}
+For each normal form the program \texttt{classes\_complete.py} solves the remaining polynomial system. A node of the tree consists of a list $E$ of polynomial equations, a list $N$ of polynomials that are known to be non-zero, and $\T$ as a vector of polynomials in the free coordinates, up to a non-zero factor. The steps are the following.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(1)] Linear algebra on $E$ with the monomials as unknowns; elimination of a coordinate $v$ with an equation $cv+r=0$, where $c$ is a number or a product of elements of $N$.
+\item[(2)] If an equation is a product $p_1p_2\cdots$, or if a coefficient $c$ contains a factor that is not in $N$, there are two branches, $p=0$ and $p\neq0$. If no equation is linear in any coordinate, a resultant of two equations is added.
+\item[(3)] The constraint is invariant under $\exp\cen$ and overall scaling. So a coordinate that is not zero is set to $1$, as long as its weight and those of the coordinates used before are linearly independent. The program checks that all polynomials of the node are homogeneous for the rest of the torus.
+\end{itemize}
+A branch is closed in one of four ways. \emph{Empty}: the equations contradict each other or $N$. \emph{Torus}: there is an element $h$ of the diagonal torus of $\cen$ with weight $1$ on all coordinates of $\T$ that are not zero, so $h.\T=\T$. \emph{Linear}: no equation is left, and Gauss elimination over the polynomial ring solves $h.\T=\T$ for $h\in\cen$; for each pivot, and for each right-hand side that remains, there is a further branch in which it vanishes. \emph{$\slv(4)$}: the invariant $I_6$ of Proposition~\ref{inv} is a non-zero number or a product of elements of $N$, so $\g\cong\slv(4)$. If a branch cannot be closed, the program stops with an error message. The program uses only consequences of the quadratic constraint: random integer combinations of its components. So no completeness of the equations has to be checked. All arithmetic is exact, over $\mathbb Q$. Table~\ref{tab} contains the normal forms and the numbers of branches that are closed in each way.
+\begin{table}[tb]\centering\small\begin{tabular}{l|l|r|r|r|r}
+class&normal form&empty&torus&linear&$\slv(4)$\\\hline
+$A_4$&$l=1$&&1&&1\\
+$A_3+A_1$&$l=1$&1&&&\\
+$2A_2+A_1$&$l$ null&&1&&\\
+&$l$ not null&&&&1\\
+$A_2+2A_1$&$l$ null&&1&&\\
+&$l$ not null&&1&&\\
+$2A_2$&$l$ null&&1&5&\\
+&$l$ not null&&&&6\\
+$A_2+A_1$&$l=e$&&4&3&\\
+&$l=1$&&3&7&3\\
+&$l=e+1$&1&&&\\
+$3A_1$&$l=e$&&1&&\\
+$A_2$&$l=e$, $\rk b=3$&&&&1\\
+&$l=e$, $\rk b=2$&&&1&\\
+&$l=e$, $\rk b=1$&&3&11&\\
+&$l=e$, $b=0$, eight cases&1&7&2&\\
+&$l=e'$, the same eleven cases&1&10&14&1\\
+&$l=e+e'$&4&1&6&\\
+$2A_1$&$l=1$, $F=a\,\mathrm{vol}(E_3)+F'$&5&4&4&16
+\end{tabular}\caption{The branches of \texttt{classes\_complete.py}, by the way in which they are closed.}\label{tab}\end{table}
+The test ``torus'' is made at every node before the equations are examined. So a branch that is counted under ``torus'' may have no points. No branch was left open. This proves Proposition~\ref{classes}.\qed
+
+\subsection{Remarks on single classes}
+Some classes can be understood without the tree. The proof does not use these remarks. In class $A_3+A_1$ the constraint contains the equation $l^2=0$, so there is no solution. This class also follows from the index rule alone: $W$ contains all doublets and both copies of $V_4$, so $\T$ vanishes on them, and these linear equations have only the solution $\T=0$. In class $A_2+2A_1$ the space $U$ has two charges under $\C\subset\cen$, with $14$ and $3$ coordinates. For $l\ne0$ the constraint makes the three coordinates vanish, and the generator of $\C$ rescales what is left. If $l$ is not null, there is no solution.
+
+\section{The programs}\label{prog}
+\begin{center}\small\begin{tabular}{l|p{10.2cm}}
+program&what it shows\\\hline
+\texttt{foundations.py}&Lemma~\ref{lin} for all basis tensors; the rule for $\tr h^4$; the $\slv(4)$ tensor: $\dim\g=15$, $I_6\ne0$, kernel $61$\\
+\texttt{potential.py}&the coefficient $5$ in \eqref{pot}\\
+\texttt{solvable.py}&the facts used in the proof of Proposition~\ref{solv}\\
+\texttt{sl2\_classes.py}&Lemma~\ref{nine}\\
+\texttt{classes\_complete.py}&Proposition~\ref{classes}\\
+\texttt{second\_solver.py}&separate code and another basis of the $\mathbf{27}$: all solution families of the quadratic constraint for the nine classes, tested at random points\\
+\texttt{controls.py}&changed inputs that have to be rejected
+\end{tabular}\end{center}
+The first five programs belong to the proof. They use integers and rational numbers. Ranks modulo a prime are used only as lower bounds. \texttt{classes\_complete.py} uses the library FLINT \cite{Flint} for polynomials. The type of every Levi subalgebra is computed from the Cartan matrix of its simple roots, and the program stops if it is not the type of the class, or if the number of components of $l$ or of normal forms is not the expected one. This is not a formality: an earlier version of our programs contained a wrong set of roots for the class $A_2+2A_1$, of type $A_3+A_1$. All its internal checks were passed, and the class was not examined at all. The controls now contain this case.
+
+\texttt{second\_solver.py} shares no code with \texttt{e6.py} and \texttt{classes\_complete.py}. (\texttt{potential.py} uses its model of the $\mathbf{27}$.) The solver is a test and not a part of the proof, because it examines the solution families only at random points, and because it uses two facts from this paper: the form of $F$ in the class $2A_1$ (Lemma~\ref{quad}), and for $A_2$ the element of $E_6$ that exchanges the two triplets, so that $l=e'$ is not examined again. A family in which an element of the torus rescales $\T$ is closed without a test. At each random point of the other families the program finds that $\T\in\e.\T$, or that $\dim\g$ and the rank of the trace form are both $15$. In the class $A_2$ it does not split the solutions of a normal form into families, and it tests six points for each normal form that has solutions. A family without points has to be empty, which is proved by deriving $1=0$ from its equations. An earlier version of this program defined $l$ with the transposed matrices $X_x^t$, which is wrong in the classes $A_2+A_1$, $A_2+2A_1$ and $2A_2+A_1$. Its points were correct, but it did not examine all normal forms. We noticed this because it found no $\slv(4)$ tensor in the class $A_2+A_1$, where \texttt{classes\_complete.py} finds it. Now the program compares the dimension of the space of $l$ and the list of the normal forms with the multiplets that it computes, and the controls contain this case too.
+
+\section{Open questions}
+(a) All critical points of the five potentials. (b) Does every critical point with $V>0$ in $D=5$ have a tachyon? By Theorem~\ref{main} only $\so(6)$, $\so(5,1)$, $\so(4,2)$, $\so(3,3)$ and $\sm{su}(3,1)$ have to be examined. (c) A proof of Proposition~\ref{classes} by hand. (d) The case $D=4$, where the list of gauge algebras has to be longer.
+
+\paragraph{Statement on assistance and status.}AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. The programs are at \url{https://github.com/arhancanli/quantavane-five-dimensional-supergravity-vacua}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
+\bibitem{ACFG1} L.~Andrianopoli, F.~Cordaro, P.~Fr\'e, L.~Gualtieri, Non-semisimple gaugings of $D=5$ $N=8$ supergravity and FDAs, Class.\ Quant.\ Grav.\ 18 (2001) 395, arXiv:hep-th/0009048.
+\bibitem{ACFG2} L.~Andrianopoli, F.~Cordaro, P.~Fr\'e, L.~Gualtieri, Non-semisimple gaugings of $D=5$ $N=8$ supergravity, Fortsch.\ Phys.\ 49 (2001) 511, arXiv:hep-th/0012203.
+\bibitem{BKV} R.~Bhattacharya, A.~Katyal, O.~Varela, Class $\mathcal S$ superconformal indices from maximal supergravity, Phys.\ Rev.\ Lett.\ 134 (2025) 181601, arXiv:2411.16837.
+\bibitem{BFGP} N.~Bobev, T.~Fischbacher, F.~F.~Gautason, K.~Pilch, A cornucopia of AdS$_5$ vacua, JHEP 07 (2020) 240, arXiv:2003.03979.
+\bibitem{BT} A.~Borel, J.~Tits, Groupes r\'eductifs, Publ.\ Math.\ IHES 27 (1965) 55.
+\bibitem{Can} A.~Canli, Maximal supergravity has no de Sitter critical points in six or more dimensions, preprint, 2026, \url{https://github.com/arhancanli/quantavane-maximal-supergravity-no-de-sitter}.
+\bibitem{CDIZ} F.~Catino, G.~Dall'Agata, G.~Inverso, F.~Zwirner, On the moduli space of spontaneously broken $N=8$ supergravity, arXiv:1307.4389.
+\bibitem{CM} D.~H.~Collingwood, W.~M.~McGovern, Nilpotent orbits in semisimple Lie algebras, Van Nostrand Reinhold, 1993.
+\bibitem{DI} G.~Dall'Agata, G.~Inverso, On the vacua of $N=8$ gauged supergravity in 4 dimensions, Nucl.\ Phys.\ B859 (2012) 70, arXiv:1112.3345.
+\bibitem{DIP} G.~Dall'Agata, G.~Inverso, D.~Partipilo, Old and new vacua of 5D maximal supergravity, JHEP 04 (2021) 039, arXiv:2101.04149.
+\bibitem{DZ} J.~Distler, F.~Zamora, Nonsupersymmetric conformal field theories from stable anti-de Sitter spaces, arXiv:hep-th/9810206.
+\bibitem{Dyn} E.~B.~Dynkin, Semisimple subalgebras of semisimple Lie algebras, Amer.\ Math.\ Soc.\ Transl.\ (2) 6 (1957) 111.
+\bibitem{Flint} The FLINT team, FLINT: Fast Library for Number Theory, \url{https://flintlib.org}.
+\bibitem{GPPZ} L.~Girardello, M.~Petrini, M.~Porrati, A.~Zaffaroni, Novel local CFT and exact results on perturbations of $N=4$ super Yang-Mills from AdS dynamics, arXiv:hep-th/9810126.
+\bibitem{GJV} A.~Guarino, D.~L.~Jafferis, O.~Varela, The string origin of dyonic $N=8$ supergravity and its simple Chern-Simons duals, arXiv:1504.08009.
+\bibitem{GRW85} M.~G\"unaydin, L.~J.~Romans, N.~P.~Warner, Gauged $N=8$ supergravity in five dimensions, Phys.\ Lett.\ B154 (1985) 268.
+\bibitem{GRW85b} M.~G\"unaydin, L.~J.~Romans, N.~P.~Warner, IIb, or not IIb: that is the question, Phys.\ Lett.\ B164 (1985) 309.
+\bibitem{GRW86} M.~G\"unaydin, L.~J.~Romans, N.~P.~Warner, Compact and non-compact gauged supergravity theories in five dimensions, Nucl.\ Phys.\ B272 (1986) 598.
+\bibitem{Jac} N.~Jacobson, Some groups of transformations defined by Jordan algebras III, J.\ Reine Angew.\ Math.\ 207 (1961) 61.
+\bibitem{KPW} A.~Khavaev, K.~Pilch, N.~P.~Warner, New vacua of gauged $N=8$ supergravity in five dimensions, Phys.\ Lett.\ B487 (2000) 14, arXiv:hep-th/9812035.
+\bibitem{KMR} C.~Krishnan, V.~Mohan, S.~Ray, Machine learning $N=8$, $D=5$ gauged supergravity, arXiv:2002.12927.
+\bibitem{LM} J.~M.~Landsberg, L.~Manivel, On the projective geometry of rational homogeneous varieties, Comment.\ Math.\ Helv.\ 78 (2003) 65, arXiv:math/9810140.
+\bibitem{LRL} S.~L\"ust, P.~R\"uter, J.~Louis, Maximally supersymmetric AdS solutions and their moduli spaces, arXiv:1711.06180.
+\bibitem{Mat} Y.~Matsushima, Espaces homog\`enes de Stein des groupes de Lie complexes, Nagoya Math.\ J.\ 16 (1960) 205.
+\bibitem{PPvN} M.~Pernici, K.~Pilch, P.~van Nieuwenhuizen, Gauged $N=8$ $D=5$ supergravity, Nucl.\ Phys.\ B259 (1985) 460.
+\bibitem{Var} O.~Varela, Trombone gaugings of five-dimensional maximal supergravity, JHEP 02 (2026) 163, arXiv:2509.12391.
+\bibitem{dWST5} B.~de~Wit, H.~Samtleben, M.~Trigiante, The maximal $D=5$ supergravities, Nucl.\ Phys.\ B716 (2005) 215, arXiv:hep-th/0412173.
+\end{thebibliography}
+\end{document}
