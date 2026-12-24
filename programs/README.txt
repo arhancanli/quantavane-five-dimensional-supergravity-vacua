@@ -12,3 +12,6 @@ second_solver.py       second program, separate code, another basis of the 27: a
                        a family without points has to be proved empty (1 = 0 derived exactly); the list of normal forms of l is compared with
                        the multiplets of l that the program computes (for A2 one of the two triplets, an element of E6 exchanges them)
 controls.py            changed inputs that have to be rejected, among them two mistakes of earlier versions
+sector_exact.py        version 1.1, section on the SU(3,1) theory: the group Gamma and its fixed scalars, the closed form of V, the identities of the
+                       uniqueness proof; exact.  (An optional number as argument uses only a part of the nodes; without argument the check is complete.)
+sector_second.py       separate code and another basis of the 27: the closed form from the definition of V modulo a prime; masses at the vacuum

@@ -21,6 +21,8 @@ jobs:
           - solvable.py
           - sl2_classes.py
           - controls.py
+          - sector_exact.py
+          - sector_second.py
           - classes_complete.py A4 A3+A1 2A2+A1 A2+2A1 2A2 A2+A1
           - classes_complete.py 3A1
           - classes_complete.py A2
