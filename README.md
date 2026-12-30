@@ -1,6 +1,6 @@
 # Maximal supergravity in five dimensions: non-zero vacuum energy only for five gauge algebras
 
-**Arhan Canli** (Quantavane). Preprint, version 1.1, December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed. The proof is computer-assisted.
+**Arhan Canli** (Quantavane). Preprint, version 1.2, 30 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed. The proof is computer-assisted.
 
 Maximal supergravity in five space-time dimensions has 42 scalar fields and a global symmetry E6(6). A part of this symmetry can be gauged. This creates a potential V for the scalar fields. All such theories with an action are described by an embedding tensor in the 351 of E6(6) that satisfies a set of quadratic equations. There are infinitely many of them.
 
@@ -18,7 +18,7 @@ Maximal supergravity in five space-time dimensions has 42 scalar fields and a gl
 
 "None" means: none known to us. It is not proved that there is none.
 
-Correction in version 1.1: version 1.0 called the su(3,1) vacuum "a one-parameter family". The massless direction along that line is a symmetry direction (numerical check of all 14 massless directions), so it is one vacuum up to the symmetry SU(3,1) x SU(2) of the potential.
+Correction in version 1.2: versions 1.0 and 1.1 quoted the search of arXiv:2101.04149 for vacua with residual symmetry U(2) as complete. Its authors say that two cases could not be completed. No theorem uses this. Correction in version 1.1: version 1.0 called the su(3,1) vacuum "a one-parameter family". The massless direction along that line is a symmetry direction (numerical check of all 14 massless directions), so it is one vacuum up to the symmetry SU(3,1) x SU(2) of the potential.
 
 ## Added in version 1.1: the SU(3,1) theory
 **Theorem.** Let Gamma = (Z_2)^3 be the group of the diagonal sign matrices of U(3,1) modulo -1 (those with an odd number of entries -1 are combined with an element of the SU(2) that commutes with the gauge group). Among the critical points of the SU(3,1) theory that are invariant under Gamma, the known de Sitter vacuum of [arXiv:2101.04149](https://arxiv.org/abs/2101.04149) is the only one with V ≠ 0, up to symmetry.
@@ -36,7 +36,7 @@ A remark in the same section: for so(5,1) and so(4,2) the direction of the lowes
 ## What was known, and what is new
 - The five theories are those of Günaydin, Romans and Warner (1985, 1986); the one with SO(6) is also due to Pernici, Pilch and van Nieuwenhuizen (1985). We could read only the abstracts of the papers of Günaydin, Romans and Warner.
 - Andrianopoli, Cordaro, Fré and Gualtieri state without a derivation that group theory allows only the groups SO(p,q) and their contractions ([hep-th/0012203](https://arxiv.org/abs/hep-th/0012203)); SU(3,1) is missing there. De Wit, Samtleben and Trigiante list all gauge groups inside SL(2) × SL(6) ([hep-th/0412173](https://arxiv.org/abs/hep-th/0412173)). So the semisimple part of the theorem will not surprise experts.
-- Dall'Agata, Inverso and Partipilo ([arXiv:2101.04149](https://arxiv.org/abs/2101.04149)) classify vacua with a given residual symmetry for all gaugings at once. We use the same spaces of SU(2)-invariant tensors, but for an sl(2) inside the gauge algebra and without an assumption on the symmetry of the vacuum.
+- Dall'Agata, Inverso and Partipilo ([arXiv:2101.04149](https://arxiv.org/abs/2101.04149)) search for vacua with a given residual symmetry for all gaugings at once; in two of their cases they could not complete the search. We use the same spaces of SU(2)-invariant tensors, but for an sl(2) inside the gauge algebra and without an assumption on the symmetry of the vacuum.
 - For D = 4 Borghese, Linares and Roest prove that a de Sitter vacuum with only positive masses is impossible if the gravitino shifts vanish ([arXiv:1112.3939](https://arxiv.org/abs/1112.3939), Section 5.2). We have not found such a statement for D = 5 and do not prove one.
 - We have not found the theorem on the five gauge algebras in the literature, nor the uniqueness result for SU(3,1). The search (INSPIRE, arXiv, DataCite, until 24 December 2026) was by keywords, titles, abstracts and lists of citations.
 
